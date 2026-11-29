@@ -217,6 +217,27 @@ head("Player Arena", $uid);
     filter: drop-shadow(0 14px 18px rgba(25, 34, 52, 0.26));
 }
 
+.arena-impact-cloud::after {
+    position: absolute;
+    z-index: -1;
+    inset: -4% -3%;
+    content: "";
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 13% 38%, #8f1515 0 1.5%, transparent 1.9%),
+        radial-gradient(ellipse at 17% 25%, #b51d14 0 2.4%, transparent 2.8%),
+        radial-gradient(ellipse at 22% 18%, #8f1515 0 0.9%, transparent 1.3%),
+        radial-gradient(ellipse at 27% 82%, #a51414 0 1.7%, transparent 2.1%),
+        radial-gradient(ellipse at 34% 91%, #8f1515 0 0.8%, transparent 1.2%),
+        radial-gradient(ellipse at 72% 14%, #a51414 0 1.8%, transparent 2.2%),
+        radial-gradient(ellipse at 78% 21%, #8f1515 0 0.9%, transparent 1.3%),
+        radial-gradient(ellipse at 84% 32%, #b51d14 0 2.2%, transparent 2.6%),
+        radial-gradient(ellipse at 88% 66%, #8f1515 0 1.4%, transparent 1.8%),
+        radial-gradient(ellipse at 79% 82%, #a51414 0 2%, transparent 2.4%),
+        radial-gradient(ellipse at 69% 89%, #8f1515 0 0.8%, transparent 1.2%);
+    animation: arena-impact-splatter 0.32s ease-out both;
+}
+
 .arena-impact-word {
     position: absolute;
     color: #b51d14;
@@ -240,10 +261,19 @@ head("Player Arena", $uid);
     55%, 100% { opacity: 0; transform: scale(1.08) rotate(2deg); }
 }
 
+@keyframes arena-impact-splatter {
+    from { opacity: 0; transform: scale(0.72); }
+    to { opacity: 1; transform: scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .arena-impact-word {
         animation-duration: 0.42s;
         animation-timing-function: ease-out;
+    }
+
+    .arena-impact-cloud::after {
+        animation: none;
     }
 
     @keyframes arena-impact-pop {

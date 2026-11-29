@@ -475,7 +475,12 @@ if ($password == 1) {
         1 => 'First Memory',
         2 => 'First Encounter',
         3 => 'Battle With The Dragon',
-        4, 5, 6, 7, 8, 9 => 'My Time With Elaine',
+        4 => 'Onboarding With Elaine',
+        5 => 'Onboarding With Elaine Two',
+        6 => 'Onboarding With Elaine Three',
+        7 => 'Onboarding With Elaine Four',
+        8 => 'Onboarding With Elaine Five',
+        9 => 'Onboarding With Elaine Three',
         default => 'The Town Square',
     };
     head($pageTitle, $uid);
