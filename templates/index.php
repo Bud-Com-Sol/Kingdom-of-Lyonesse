@@ -1,6 +1,13 @@
+<?php
+$incomingChallengeCount = (int)fch(
+    "SELECT COUNT(*) AS `count` FROM `arena_challenges` c INNER JOIN `users` u ON u.`id` = c.`challenger_id` WHERE c.`opponent_id` = ? AND c.`status` = 'pending' AND c.`created_at` >= ?",
+    [$uid, time() - 172800]
+)['count'];
+?>
 <div class="tophead2">
     <div class="mb25ad">
-        <a class="tower-preview-btn edge-offset" id="tower" href="/arena.php">
+        <a class="tower-preview-btn edge-offset" id="tower" href="/arena.php"<?php if ($incomingChallengeCount > 0) echo ' aria-label="Arena, ' . $incomingChallengeCount . ' incoming ' . ($incomingChallengeCount === 1 ? 'challenge' : 'challenges') . '"'; ?>>
+            <?php if ($incomingChallengeCount > 0) { ?><span class="arena-challenge-badge" aria-hidden="true"><?php echo $incomingChallengeCount; ?></span><?php } ?>
             <div class="tower-preview-btn__icon icon-tower2">
                 <div class="icon-tower2__content"></div>
             </div>
