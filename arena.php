@@ -319,7 +319,7 @@ head("Player Arena", $uid);
     <div class="tophead2">
         <div class="title cntr"><span class="color">Pending Challenges You Sent</span></div>
         <?php foreach ($outgoingChallenges as $challenge) { ?>
-            <div class="tophead">
+            <div class="tophead cntr">
                 Waiting for <b><?php echo htmlspecialchars($challenge['login']); ?></b>
                 <small>· Expires after 48 hours · <?php echo htmlspecialchars(clock((int)$challenge['created_at'])); ?></small>
             </div>
@@ -341,7 +341,7 @@ head("Player Arena", $uid);
                 $result = ucfirst($match['status']);
             }
         ?>
-            <details class="tophead">
+            <details class="tophead cntr">
                 <summary><?php echo htmlspecialchars($result . ': ' . $challengerName . ' vs ' . $opponentName); ?></summary>
                 <?php if ($match['battle_log']) { ?><pre><?php echo htmlspecialchars($match['battle_log']); ?></pre><?php } ?>
             </details>
