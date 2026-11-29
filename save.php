@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' || isset($_GET['form'])) {
 
             UserEnter($uid);
             unset($_SESSION['u']);
-            msg("<p>Hero account saved, received +20 Gold Coins, 10 Rubies and VIP bonus (3 VIP Days).</p>");
+            msg("<p>Account saved, receive +20 Gold Coins, 10 Rubies and 3 VIP days.</p>");
             header("Location: /");
             exit();
         }
