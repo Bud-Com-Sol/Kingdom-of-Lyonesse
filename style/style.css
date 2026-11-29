@@ -48,7 +48,6 @@ html {
 body {
     position: relative;
     max-width: 520px;
-    min-height: 100vh;
     color: var(--text-main);
     margin: 0 auto;
     background: transparent;
@@ -90,6 +89,7 @@ body::before {
 }
 
 html.guest-page body {
+    min-height: 100vh;
     box-shadow: none;
 }
 
