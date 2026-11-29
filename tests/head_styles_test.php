@@ -161,6 +161,22 @@ foreach ([0, 1] as $unreadMessages) {
 }
 unset($unreadMessages);
 
+$_SERVER['PHP_SELF'] = '/index.php';
+foreach ([1, 2] as $saveState) {
+    $user = ['start' => 10, 'save' => $saveState, 'level' => 1, 'exp' => 0, 'faction' => 1, 'login' => 'Knight'];
+    ob_start();
+    head('Save prompt test', 1);
+    $html = ob_get_clean();
+    $hasPrompt = str_contains($html, 'class="tophead cntr save-game-prompt"');
+    check($hasPrompt === ($saveState === 1), 'Save prompt visibility incorrect');
+    if ($hasPrompt) {
+        check(str_contains($html, '20 Gold Coins') && str_contains($html, '10 Rubies') && str_contains($html, '3 VIP Days'), 'Save prompt rewards incorrect');
+    }
+}
+foreach ([$sourceStylesheet, $minifiedStylesheet] as $stylesheet) {
+    check(preg_match('/\.save-game-prompt:{1,2}before,\s*\.save-game-prompt:{1,2}after\s*\{[^}]*font-size:\s*5rem;/s', $stylesheet) === 1, 'Save prompt arrows should be twice their original size');
+}
+
 foreach ([[0, 0], [5, 75], [20, 100], [-5, 125]] as [$arena, $forest]) {
     $user = ['start' => 10, 'level' => 1, 'exp' => 50, 'faction' => 1, 'login' => 'Knight', 'arena' => $arena, 'lec' => $forest];
     ob_start();
