@@ -184,6 +184,76 @@ $players = $playersQuery->fetchAll(PDO::FETCH_ASSOC);
 head("Player Arena", $uid);
 ?>
 
+<style>
+.arena-impact-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999998;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.78), rgba(226, 234, 247, 0.72) 42%, rgba(9, 11, 16, 0.58) 100%);
+}
+
+.arena-impact-cloud {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: min(90vw, 560px);
+    aspect-ratio: 1.7;
+}
+
+.arena-impact-cloud::before {
+    position: absolute;
+    z-index: -1;
+    inset: 8% 7%;
+    content: "";
+    background:
+        radial-gradient(ellipse at 50% 72%, #fff 0 32%, transparent 33%),
+        radial-gradient(ellipse at 25% 62%, #fff 0 19%, transparent 20%),
+        radial-gradient(ellipse at 40% 43%, #fff 0 26%, transparent 27%),
+        radial-gradient(ellipse at 62% 41%, #fff 0 29%, transparent 30%),
+        radial-gradient(ellipse at 80% 61%, #fff 0 18%, transparent 19%);
+    filter: drop-shadow(0 14px 18px rgba(25, 34, 52, 0.26));
+}
+
+.arena-impact-word {
+    position: absolute;
+    color: #b51d14;
+    font-family: var(--font-heading);
+    font-size: clamp(2.8rem, 11vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1;
+    text-shadow: 3px 4px 0 #fff, 6px 7px 0 rgba(28, 37, 54, 0.24);
+    opacity: 0;
+    animation: arena-impact-pop 0.72s cubic-bezier(0.18, 0.85, 0.28, 1.2) both;
+}
+
+.arena-impact-word:nth-child(2) { animation-delay: 0.56s; color: #1768a6; }
+.arena-impact-word:nth-child(3) { animation-delay: 1.12s; color: #bd7100; }
+.arena-impact-word:nth-child(4) { animation-delay: 1.68s; }
+
+@keyframes arena-impact-pop {
+    0% { opacity: 0; transform: scale(0.25) rotate(-16deg); }
+    18% { opacity: 1; transform: scale(1.18) rotate(5deg); }
+    35% { transform: scale(0.96) rotate(-3deg); }
+    55%, 100% { opacity: 0; transform: scale(1.08) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .arena-impact-word {
+        animation-duration: 0.42s;
+        animation-timing-function: ease-out;
+    }
+
+    @keyframes arena-impact-pop {
+        0% { opacity: 0; }
+        20% { opacity: 1; }
+        100% { opacity: 0; }
+    }
+}
+</style>
+
 <div class="tophead cntr">
     <div class="title cntr"><span class="color">Player Arena</span></div>
     <div class="hrs"></div>
@@ -232,13 +302,13 @@ head("Player Arena", $uid);
     <div class="tophead2">
         <div class="title cntr"><span class="color">Incoming Challenges</span></div>
         <?php foreach ($incomingChallenges as $challenge) { ?>
-            <div class="tophead">
+            <div class="tophead cntr">
                 <b><?php echo htmlspecialchars($challenge['login']); ?></b> (Level <?php echo (int)$challenge['level']; ?>)
                 <small>· <?php echo htmlspecialchars(clock((int)$challenge['created_at'])); ?></small>
-                <form method="post" action="/arena.php" style="display:inline;">
+                <form method="post" action="/arena.php">
                     <input type="hidden" name="challenge_id" value="<?php echo (int)$challenge['id']; ?>">
-                    <button class="button" type="submit" name="action" value="accept">Accept &amp; Fight</button>
-                    <button class="button button_danger" type="submit" name="action" value="reject">Decline</button>
+                    <div><button class="button" type="submit" name="action" value="accept" data-arena-fight>Accept &amp; Fight</button></div>
+                    <div><button class="button button_danger" type="submit" name="action" value="reject">Decline Fight</button></div>
                 </form>
             </div>
         <?php } ?>
@@ -279,6 +349,7 @@ head("Player Arena", $uid);
     </div>
 <?php } ?>
 
+<script defer src="/style/arena-fight.js?v=1"></script>
 <?php
 foot($uid);
 ?>
