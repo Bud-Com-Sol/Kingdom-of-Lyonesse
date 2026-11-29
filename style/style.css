@@ -165,7 +165,8 @@ a:hover {
 }
 
 .footer-nav-buttons a .news-badge,
-.footer-nav-buttons a:hover .news-badge {
+.footer-nav-buttons a:hover .news-badge,
+.arena-challenge-badge {
     position: absolute;
     top: 1px;
     right: 2px;

@@ -16,6 +16,7 @@ if (($argv[1] ?? '') === '--child') {
 
     function number($value) { return abs((int)$value); }
     function qry($sql, $params = []) {}
+    function fch($sql, $params = []) { return ['count' => 0]; }
     function head($title, $uid) { echo '<title>' . $title . '</title>'; }
     function foot($uid) { echo '<footer></footer>'; }
     function logs() { return ''; }
