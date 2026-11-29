@@ -37,7 +37,7 @@ foreach ([
     6 => 'Onboarding With Elaine Three',
     7 => 'Onboarding With Elaine Four',
     8 => 'Onboarding With Elaine Five',
-    9 => 'Onboarding With Elaine Three',
+    9 => 'Onboarding With Elaine Six',
     10 => 'The Town Square',
     11 => 'The Town Square',
 ] as $step => $title) {

@@ -896,7 +896,7 @@ function foot($uid) {
     <div class="hrs"></div>
     <div class="footer-nav-buttons">
         <a href="/news.php" class="footer-news"<?php if ($unreadNewsCount > 0) echo ' aria-label="News, ' . $unreadNewsCount . ' unread ' . ($unreadNewsCount === 1 ? 'item' : 'items') . '"'; ?>>News<?php if ($unreadNewsCount > 0) { ?><span class="news-badge" aria-hidden="true"><?php echo $unreadNewsCount; ?></span><?php } ?></a>
-        <a href="/chat.php"><?php if (isset($user['chat_check']) && $user['chat_check'] != 0) echo '<span class="lime">'; ?>Chat<?php if (isset($user['chat_check']) && $user['chat_check'] != 0) echo '</span>'; ?></a>
+        <a href="/chat.php"><?php if (isset($user['chat_check']) && $user['chat_check'] != 0) echo '<span style="color: var(--text-muted)">'; ?>Chat<?php if (isset($user['chat_check']) && $user['chat_check'] != 0) echo '</span>'; ?></a>
         <a href="/online.php">Online: <?php echo $on; ?></a>
         <a href="/index.php?help=1">Help</a>
         <a href="/settings.php">Settings</a>

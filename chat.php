@@ -112,6 +112,14 @@ $msg_q->bindValue(':start', (int)$start, PDO::PARAM_INT);
 $msg_q->bindValue(':limit', (int)$str, PDO::PARAM_INT);
 $msg_q->execute();
 
+?>
+<style>
+    .chat-message-text,
+    .chat-message-text * {
+        color: #39ff14 !important;
+    }
+</style>
+<?php
 $i = 1;
 while ($msg = $msg_q->fetch(PDO::FETCH_ASSOC)) {
     $class = ($i % 2 == 0) ? 'tophead2' : 'tophead';
@@ -134,9 +142,9 @@ while ($msg = $msg_q->fetch(PDO::FETCH_ASSOC)) {
         echo " <b><font color='lime'>" . htmlspecialchars(user($msg['id_opp'], 'login')) . "</font></b>, ";
     }
     ?>
-    <font color="#16f529">
+    <span class="chat-message-text">
         <?php echo bbcode($msg['text']); ?>
-    </font>
+    </span>
 
     <?php if (($user['adm'] ?? 0) != 0) { ?>
         <small><div class="right">
