@@ -34,13 +34,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' || isset($_GET['form'])) {
             $rou = rand(100000, 999999);
             $hash = md5(md5((string)$rou));
 
-            // Grant 10 rubies bonus and 2 hours VIP
-            qry("UPDATE `users` SET `password` = ?, `hash_password` = ?, `email` = ?, `save` = 2, `gold` = `gold` + 10, `premium` = 2, `premium_time` = ? WHERE `id` = ? LIMIT 1", 
-                array($passwordHash, $hash, $email, time() + 7200, $uid));
+            qry("UPDATE `users` SET `password` = ?, `hash_password` = ?, `email` = ?, `save` = 2, `silver` = `silver` + 20, `gold` = `gold` + 10, `premium` = 2, `premium_time` = ? WHERE `id` = ? LIMIT 1",
+                array($passwordHash, $hash, $email, time() + 3 * 86400, $uid));
 
             UserEnter($uid);
             unset($_SESSION['u']);
-            msg("Hero account saved successfully! Received +10 Rubies and VIP bonus.");
+            msg("Hero account saved successfully! Received +20 Gold Coins, +10 Rubies and 3 VIP Days.");
             header("Location: /");
             exit();
         }
@@ -55,7 +54,7 @@ head("Save Hero Account", $uid);
 
 <div class="tophead cntr">
     <div class="title cntr"><span class="color">Link & Protect Hero Account</span></div>
-    <small><font color="#a4b0be">Save your progress, get an instant <b>+10 Rubies bonus</b> and <b>VIP status</b>!</font></small>
+    <small><font color="#a4b0be">Save your progress, get an instant <b>+20 Gold Coins</b>, <b>+10 Rubies</b> and <b>3 VIP Days</b>!</font></small>
     <p>Saving creates an account you can come back and use anytime.</p>
     <p>Not saving here means should you return it will be as a GUEST.</p>
     <div class="hrs"></div>

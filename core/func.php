@@ -837,7 +837,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 <?php
     if (($_SERVER['PHP_SELF'] ?? '') == '/index.php' && ($user['save'] ?? 0) == 1 && ($user['start'] ?? 0) >= 10) {
-        echo '<a href="/save.php" class="tophead cntr save-game-prompt">Save your game and receive bonus! <br><small><span class="tomato"> <img src="/images/ruby.png" width="16px" height="16px" alt=""> 10 Rubies</span> and <img src="/images/vip.png" width="16px" height="16px" alt=""> <span class="orange">Premium VIP</span></small></a>';
+        echo '<a href="/save.php" class="tophead cntr save-game-prompt">Save your game and receive bonus! <br><small><span class="yellow"><img src="/images/gold.png" width="16px" height="16px" alt=""> 20 Gold Coins</span>, <span class="tomato"><img src="/images/ruby.png" width="16px" height="16px" alt=""> 10 Rubies</span> and <img src="/images/vip.png" width="16px" height="16px" alt=""> <span class="orange">3 VIP Days</span></small></a>';
     }
 
     echo logs();

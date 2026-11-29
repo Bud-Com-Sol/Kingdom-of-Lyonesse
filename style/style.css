@@ -1020,8 +1020,8 @@ span.color { color: #ffffff; }
 .w100 { width: 100%; }
 
 .save-game-prompt {
-    padding-left: 52px;
-    padding-right: 52px;
+    padding-left: 88px;
+    padding-right: 88px;
 }
 
 .save-game-prompt::before,
@@ -1030,7 +1030,7 @@ span.color { color: #ffffff; }
     top: 50%;
     transform: translateY(-50%);
     color: var(--gold-primary);
-    font-size: 2.5rem;
+    font-size: 5rem;
     line-height: 1;
     text-shadow: 0 0 8px var(--gold-glow);
     animation: saveGameArrowBlink 1s ease-in-out infinite;
